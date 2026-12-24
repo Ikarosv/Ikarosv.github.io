@@ -1,5 +1,6 @@
 import getLanguage from '@/utils/getLanguage'
-import React from 'react'
+import Skills from '@/components/Skills'
+import Experience from '@/components/Experience'
 import translations from '../../../public/translations'
 import Image from 'next/image'
 import DotGroup from '@/components/DotGroup'
@@ -10,7 +11,7 @@ import capitalizeFirstLetter from '@/utils/capitalizeFirstLetter'
 import { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const lang = getLanguage()
+  const lang = await getLanguage()
   const { aboutMe } = translations[lang]
 
   return {
@@ -18,18 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default function About() {
-  const lang = getLanguage()
+export default async function About() {
+  const lang = await getLanguage()
   const {
     aboutMe,
     whoAmI,
     aboutMeContent,
     skills,
-    languages,
-    databases,
-    other,
-    tools,
-    style,
     myFunFacts,
     iLikeWinterMoreThanSummer,
     iHaveADogNamedPrincesa,
@@ -60,14 +56,15 @@ export default function About() {
               <DotGroup />
             </div>
             <Image
-              src="/meTshirtWhite.png"
+              src="/ikaro.png"
               alt="Ikaro"
               width="343"
-              height="508"
+              height="390"
               className="border-b border-b-primary border-solid"
             />
           </div>
         </section>
+        <Experience lang={lang} />
         <section className="mt-[6.625rem]">
           <div className="flex max-ssm:flex-wrap justify-between items-center w-full">
             <Title lineWidth="max-w-[15rem]">{skills}</Title>
@@ -97,60 +94,17 @@ export default function About() {
                 className="absolute bottom-0 left-[0.9375rem]"
               />
             </div>
-            <div className="flex flex-wrap gap-4 mt-12 justify-center md:max-w-xl w-full">
-              <Card className="h-fit w-full md:max-w-[11.125rem]">
-                <Card.Details
-                  title={languages}
-                  description="JavaScript TypeScript Python Java Kotlin PHP"
-                  className="card separate-children p-0 gap-0"
-                />
-              </Card>
-              <Card className="h-fit w-full md:max-w-[11.125rem]">
-                <Card.Details
-                  title={databases}
-                  description="MySQL PostgreSQL MongoDB"
-                  className="card separate-children p-0 gap-0"
-                />
-              </Card>
-              <Card className="h-fit w-full md:max-w-[11.125rem]">
-                <Card.Details
-                  title={tools}
-                  description="VsCode Git Docker Postman Insomnia Figma Linux Font-Awesome Github"
-                  className="card separate-children p-0 gap-0"
-                />
-              </Card>
-              <Card className="h-fit w-full md:max-w-[11.125rem]">
-                <Card.Details
-                  title={other}
-                  description="HTML CSS SCSS REST Scrum Kanban TDD"
-                  className="card separate-children p-0 gap-0"
-                />
-              </Card>
-              <Card className="h-fit w-full md:max-w-[11.125rem]">
-                <Card.Details
-                  title="Frameworks"
-                  description="React Next.js Node.js Express.js Fastify Nest.js Redux ContextAPI Jotai Zod Jest Mocha Chai Sinon Prisma Sequelize Medusa"
-                  className="card separate-children p-0 gap-0"
-                />
-              </Card>
-              <Card className="h-fit w-full md:max-w-[11.125rem]">
-                <Card.Details
-                  title={style}
-                  description="TailwindCSS Bootstrap MaterializeCSS Styled-Components Stitches Emotion Ant-Design ShadcnUi"
-                  className="card separate-children p-0 gap-0"
-                />
-              </Card>
-            </div>
+            <Skills lang={lang} />
           </div>
         </section>
         <section className="mt-[6.625rem]">
           <div className="flex max-ssm:flex-wrap justify-between items-center w-full">
-            <Title lineWidth="max-w-[10rem]" className="break-words w-full">
+            <Title lineWidth="max-w-[10rem]" className="break-words text-xl sm:text-[2rem]">
               {myFunFacts}
             </Title>
           </div>
-          <div className="flex justify-center flex-wrap md:flex-nowrap gap-4">
-            <div className="flex flex-wrap gap-4 leading-4 px-2 h-fit">
+          <div className="mt-8 flex justify-center flex-wrap md:flex-nowrap gap-4">
+            <div className="flex flex-wrap gap-4 leading-4 h-fit">
               <Card className="p-2 md:whitespace-nowrap max-w-fit h-fit">
                 {iLikeWinterMoreThanSummer}
               </Card>

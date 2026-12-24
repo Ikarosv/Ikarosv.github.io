@@ -7,11 +7,52 @@
 }
 
 @layer components {
+  .action {
+    @apply inline-block w-fit border border-primary px-4 py-2 font-medium text-white hover:bg-primary hover:bg-opacity-20;
+  }
+
   .card > *:not(:last-child) {
     @apply border-b border-solid border-gray
   }
 
   .separate-children > * {
     @apply p-2
+  }
+}
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid #C778DD;
+  outline-offset: 3px;
+}
+
+:is(.project-card, .card-contact):focus-within {
+  border-color: #C778DD;
+}
+
+@media (hover: hover) {
+  :is(.project-card, .card-contact, .card):hover {
+    border-color: #C778DD;
+  }
+  a:hover {
+    color: #C778DD;
+  }
+  a:hover img {
+    opacity: .8;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(.project-card, .card-contact, .card, a, a img, button) {
+    transition: border-color 160ms, color 160ms, background-color 160ms, transform 160ms, opacity 160ms;
+  }
+  .project-card:has(a):hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
   }
 }

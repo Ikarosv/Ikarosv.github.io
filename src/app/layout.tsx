@@ -18,12 +18,12 @@ export const metadata = {
   description: 'Portfolio de Ikaro Vieira (Ikarosv)',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const lang = getLanguage()
+  const lang = await getLanguage()
   return (
     <html lang={lang}>
       <body
@@ -31,7 +31,7 @@ export default function RootLayout({
           `${FiraCode.variable} font-fira bg-dark bg-no-repeat text-gray overflow-x-hidden h-full min-h-screen`,
         )}
       >
-        <main className="max-w-7xl mx-auto md:px-[10.69rem] w-screen relative">
+        <main className="max-w-7xl mx-auto md:px-16 xl:px-[10.69rem] w-full relative overflow-x-clip">
           <section className="fixed top-0 left-4 gap-1 hidden flex-col items-center md:flex z-50">
             <span className="w-px h-48 bg-gray block" />
             <div className="flex flex-col gap-1">

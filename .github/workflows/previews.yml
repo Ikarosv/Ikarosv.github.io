@@ -1,0 +1,30 @@
+name: Public demo previews
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 10 * * 1'
+permissions:
+  contents: write
+concurrency: portfolio-previews
+jobs:
+  capture:
+    if: github.repository == 'Ikarosv/Ikarosv.github.io' && github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/previews.mjs
+      - name: Save changed previews only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- src/data/previews.json
+          find public/previews -maxdepth 1 -type f -name '*.jpg' -exec git add -- {} +
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public demo previews'
+          gh auth setup-git
+          git push origin HEAD:main
