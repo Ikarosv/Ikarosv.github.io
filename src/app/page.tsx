@@ -1,34 +1,23 @@
-/* eslint-disable no-undef */
+import ContactCard from '@/components/ContactCard'
 import Hero from '@/components/Home'
-import { cookies } from 'next/headers'
-import translations, { Lang } from '../../public/translations'
+import getLanguage from '@/utils/getLanguage'
+import translations from '../../public/translations'
 import Image from 'next/image'
 import Title from '@/components/Title'
 import Link from 'next/link'
-import Card from '@/components/Card'
+import Skills from '@/components/Skills'
 import Retangle from '@/components/Retangle'
 import DotGroup from '@/components/DotGroup'
-import ButtonLive from '@/components/Buttons/ButtonLive'
 import DisplayProjects from '@/components/DisplayProjects'
 
-const url = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
-
-export default async function Homee() {
-  const lang: Lang = (cookies().get('LANG')?.value as Lang) ?? 'pt'
-  const githubProjects = await fetch(`${url}/api/github`).then<
-    GithubRepository.PinnedItems[]
-  >((res) => res.json())
+export default async function Home() {
+  const lang = await getLanguage()
 
   const {
     quote,
-    projects,
+    pinneds,
     viewAll,
     skills,
-    languages,
-    databases,
-    other,
-    tools,
-    style,
     aboutMe,
     aboutMeContent,
     readMore,
@@ -37,14 +26,14 @@ export default async function Homee() {
     messageMe,
   } = translations[lang]
   return (
-    <main className="px-3 md:px-0">
+    <div className="px-3 md:px-0">
       <Hero />
       <figure className="mt-28 mb-[8.56rem] border w-fit border-solid border-gray relative mx-auto -z-10 text-white">
         <Image
           src="/icons/quotes.svg"
           width={25.47}
           height={20.7}
-          alt="Aspas"
+          alt=""
           className="w-fit h-fit absolute px-2 py-1 -top-[0.875rem] left-[0.6875rem] bg-dark"
         />
         <blockquote className="text-2xl p-8 font-medium">{quote}</blockquote>
@@ -52,7 +41,7 @@ export default async function Homee() {
           src="/icons/quotes.svg"
           width={25.47}
           height={20.7}
-          alt="Aspas"
+          alt=""
           className="w-fit h-fit absolute px-2 py-1 right-[1.033rem] -bottom-[0.8565rem] bg-dark z-10"
         />
         <figcaption className="text-2xl absolute -right-px font-normal border border-solid border-gray p-4">
@@ -65,11 +54,11 @@ export default async function Homee() {
           className="w-[9.6875rem] h-[9.6875rem]"
           position="top-[16.875rem] -right-56"
         />
-        <div className="flex max-ssm:flex-wrap justify-between items-center w-full">
-          <Title lineWidth="max-w-[31rem]">{projects}</Title>
+        <div className="flex flex-wrap sm:flex-nowrap justify-between items-center w-full">
+          <Title lineWidth="max-w-[31rem]">{pinneds}</Title>
           <Link
             href="/projects"
-            className="text-base p-1 font-medium text-white cursor-pointer hover:text-gray min-w-fit ml-4"
+            className="text-base p-1 font-medium text-white cursor-pointer hover:text-gray min-w-fit sm:ml-4"
           >
             {viewAll}
           </Link>
@@ -78,11 +67,11 @@ export default async function Homee() {
           <div className="grid grid-rows-5 grid-cols-2 w-[1.575rem] gap-3 absolute top-8 -left-12">
             <DotGroup width={2} />
           </div>
-          <DisplayProjects projects={githubProjects} />
+          <DisplayProjects lang={lang} featured />
         </div>
       </section>
       <section className="mt-[6.625rem] relative">
-        <div className="flex max-ssm:flex-wrap justify-between items-center w-full">
+        <div className="flex flex-wrap sm:flex-nowrap justify-between items-center w-full">
           <Title lineWidth="max-w-[15rem]">{skills}</Title>
         </div>
         <div className="flex flex-col justify-center md:justify-between md:flex-row">
@@ -109,54 +98,11 @@ export default async function Homee() {
               className="absolute bottom-0 left-[0.9375rem]"
             />
           </div>
-          <div className="flex flex-wrap gap-4 mt-12 justify-center max-w-xl">
-            <Card className="h-fit w-full md:max-w-[11.125rem]">
-              <Card.Details
-                title={languages}
-                description="JavaScript TypeScript Python Java Kotlin PHP"
-                className="card separate-children p-0 gap-0"
-              />
-            </Card>
-            <Card className="h-fit w-full md:max-w-[11.125rem]">
-              <Card.Details
-                title={databases}
-                description="MySQL PostgreSQL MongoDB"
-                className="card separate-children p-0 gap-0"
-              />
-            </Card>
-            <Card className="h-fit w-full md:max-w-[11.125rem]">
-              <Card.Details
-                title={tools}
-                description="VsCode Git Docker Postman Insomnia Figma Linux Font-Awesome Github"
-                className="card separate-children p-0 gap-0"
-              />
-            </Card>
-            <Card className="h-fit w-full md:max-w-[11.125rem]">
-              <Card.Details
-                title={other}
-                description="HTML CSS SCSS REST Scrum Kanban TDD"
-                className="card separate-children p-0 gap-0"
-              />
-            </Card>
-            <Card className="h-fit w-full md:max-w-[11.125rem]">
-              <Card.Details
-                title="Frameworks"
-                description="React Next.js Node.js Express.js Fastify Nest.js Redux ContextAPI Jotai Zod Jest Mocha Chai Sinon Prisma Sequelize Medusa"
-                className="card separate-children p-0 gap-0"
-              />
-            </Card>
-            <Card className="h-fit w-full md:max-w-[11.125rem]">
-              <Card.Details
-                title={style}
-                description="TailwindCSS Bootstrap MaterializeCSS Styled-Components Stitches Emotion Ant-Design ShadcnUi"
-                className="card separate-children p-0 gap-0"
-              />
-            </Card>
-          </div>
+          <Skills lang={lang} />
         </div>
       </section>
       <section className="mt-[6.625rem] relative">
-        <div className="flex max-ssm:flex-wrap justify-between items-center w-full">
+        <div className="flex flex-wrap sm:flex-nowrap justify-between items-center w-full">
           <Title lineWidth="max-w-[20rem]">{aboutMe}</Title>
         </div>
         <div className="hidden grid-rows-5 grid-cols-5 w-[3.9375rem] gap-5 absolute top-60 -right-36 md:grid">
@@ -172,64 +118,30 @@ export default async function Homee() {
               className="text-base font-normal max-w-[31rem]"
               dangerouslySetInnerHTML={{ __html: aboutMeContent }}
             ></p>
-            <ButtonLive>
-              <Link href="/about">{readMore}</Link>
-            </ButtonLive>
+            <Link className="action" href="/about">{readMore}</Link>
           </div>
           <Image
-            src="/me2.png"
+            src="/ikaro.png"
             alt="Ikaro"
             width="343"
-            height="508"
+            height="390"
             className="border-b border-b-primary border-solid"
           />
         </div>
       </section>
 
       <section className="mt-[6.625rem] relative">
-        <div className="flex max-ssm:flex-wrap justify-between items-center w-full">
+        <div className="flex flex-wrap sm:flex-nowrap justify-between items-center w-full">
           <Title lineWidth="max-w-[8rem]">{contact}</Title>
         </div>
         <div className="grid grid-rows-5 grid-cols-5 w-[3.9375rem] gap-5 absolute top-20 -left-52">
           <DotGroup />
         </div>
-        <div className="flex flex-wrap md:flex-nowrap mt-10 gap-2 items-center justify-between">
+        <div className="flex flex-wrap md:flex-nowrap mt-10 gap-8 items-center justify-between">
           <p className="flex-shrink">{contactContent}</p>
-          <div className="flex flex-col p-4 border border-gray border-solid w-max">
-            <h5 className="whitespace-nowrap font-semibold text-white">
-              {messageMe}
-            </h5>
-            <div className="flex items-center w-max">
-              <Image
-                src="/icons/email.svg"
-                width={32}
-                height={32}
-                alt="email"
-              />
-              <a
-                href="mailto:ikarovieiraa@gmail.com"
-                className="text-gray inline-block"
-              >
-                ikarovieiraa@gmail.com
-              </a>
-            </div>
-            <div className="flex items-center w-max">
-              <Image
-                src="/icons/discord.svg"
-                width={32}
-                height={32}
-                alt="discord icon"
-              />
-              <a
-                href="https://discord.com/invite/77wvu2Cm"
-                className="text-gray inline-block"
-              >
-                ikarosv
-              </a>
-            </div>
-          </div>
+          <ContactCard label={messageMe} />
         </div>
       </section>
-    </main>
+    </div>
   )
 }

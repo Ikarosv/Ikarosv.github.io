@@ -9,27 +9,18 @@ import Retangle from '@/components/Retangle'
 import DotGroup from '@/components/DotGroup'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const lang = getLanguage()
+  const lang = await getLanguage()
   const { projects } = translations[lang]
 
   return {
     title: `Ikaro Vieira | ${capitalizeFirstLetter(projects)}`,
   }
 }
-const url = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 
 export default async function Project() {
-  const lang = getLanguage()
+  const lang = await getLanguage()
   const { projects, listOfMyProjects, pinneds, allProjects } =
     translations[lang]
-  const githubProjects = await fetch(`${url}/api/github/all`).then<
-    // eslint-disable-next-line no-undef
-    GithubRepository.All[]
-  >((res) => res.json())
-  const pinnedProjects = await fetch(`${url}/api/github`).then<
-    // eslint-disable-next-line no-undef
-    GithubRepository.All[]
-  >((res) => res.json())
 
   return (
     <section className="px-3 md:px-0 relative">
@@ -42,7 +33,7 @@ export default async function Project() {
         className="w-[5rem] h-[5rem]"
         position="top-[16.875rem] -left-56"
       />
-      <div className="mt-4 relative">
+      <div className="mt-12 relative">
         <Retangle
           className="w-[9.6875rem] h-[9.6875rem]"
           position="top-[16.875rem] -right-56"
@@ -52,10 +43,10 @@ export default async function Project() {
         </div>
         <Title lineWidth="max-w-[15rem]">{pinneds}</Title>
         <section className="flex flex-wrap gap-4 mt-12 justify-center">
-          <DisplayProjects projects={pinnedProjects} />
+          <DisplayProjects lang={lang} featured />
         </section>
       </div>
-      <div className="mt-4 relative">
+      <div className="mt-12 relative">
         <Retangle
           className="w-[9.6875rem] h-[9.6875rem]"
           position="top-[16.875rem] -right-56"
@@ -82,8 +73,15 @@ export default async function Project() {
         </div>
         <Title lineWidth="max-w-[8rem]">{allProjects}</Title>
         <section className="flex flex-wrap gap-4 mt-12 justify-center">
-          <DisplayProjects projects={githubProjects} showImage={false} />
+          <DisplayProjects lang={lang} />
         </section>
+        <div className="mt-12 mb-8">
+          <Title>{lang === 'pt' ? 'projetos pessoais' : 'personal projects'}</Title>
+        </div>
+        <DisplayProjects lang={lang} personal />
+        <a className="action mt-8" href="https://github.com/Ikarosv?tab=repositories">
+          {lang === 'pt' ? 'Ver repositórios no GitHub' : 'Browse repositories on GitHub'} ↗
+        </a>
       </div>
     </section>
   )

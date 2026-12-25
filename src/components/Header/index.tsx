@@ -4,8 +4,8 @@ import MenuHamburguer from './MenuHamburguer'
 import NameLogo from '../NameLogo'
 import getLanguage from '@/utils/getLanguage'
 
-function Header() {
-  const lang = getLanguage()
+async function Header() {
+  const lang = await getLanguage()
   return (
     <header className="bg-dark flex flex-col justify-end h-header-height pb-2 pl-3 md:pl-0 top-0 sticky z-50 mb-[2.12rem] md:mb-[3.87rem] ">
       <div className="flex flex-wrap items-center justify-between">

@@ -10,7 +10,7 @@ export interface TitleProps {
 export default function Title({ children, lineWidth, className }: TitleProps) {
   return (
     <div className="flex items-center gap-4 w-full flex-shrink">
-      <h2 className={twMerge('text-[2rem] text-white font-medium', className)}>
+      <h2 className={twMerge('break-words min-w-0 shrink-0 max-w-full text-2xl sm:text-[2rem] text-white font-medium', className)}>
         <span className="text-primary">#</span>
         {children}
       </h2>

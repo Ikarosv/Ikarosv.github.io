@@ -21,12 +21,12 @@ export default function SendEmail({ lang }: { lang: 'pt' | 'en' }) {
       publicKey: USER_ID,
     })
       .then(() => {
-        alert('Email sent')
+        alert(lang === 'pt' ? 'E-mail enviado' : 'Email sent')
         if (!form.current) return
         form.current.reset()
       })
       .catch(() => {
-        alert('Failed to send email')
+        alert(lang === 'pt' ? 'Falha no envio' : 'Failed to send email')
       })
   }
   return (
@@ -35,8 +35,8 @@ export default function SendEmail({ lang }: { lang: 'pt' | 'en' }) {
       className="mt-8 flex flex-col gap-4 max-w-[505px]"
       onSubmit={onSubmit}
     >
-      <Title lineWidth="max-w-[10rem]">Email-me</Title>
-      <div className="flex gap-4">
+      <Title lineWidth="max-w-[10rem]">{lang === 'pt' ? 'Enviar e-mail' : 'Email me'}</Title>
+      <div className="flex flex-col sm:flex-row gap-4">
         <input
           type="text"
           placeholder={name}
@@ -65,7 +65,7 @@ export default function SendEmail({ lang }: { lang: 'pt' | 'en' }) {
         className="p-2 w-full border border-gray border-solid bg-transparent"
         required
       ></textarea>
-      <ButtonLive className="max-md:hidden">{send}</ButtonLive>
+      <ButtonLive >{send}</ButtonLive>
     </form>
   )
 }

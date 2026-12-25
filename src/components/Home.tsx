@@ -1,27 +1,24 @@
 import translations from '../../public/translations'
 import Image from 'next/image'
 import DotGroup from '@/components/DotGroup'
-import ButtonLive from '@/components/Buttons/ButtonLive'
 import getLanguage from '@/utils/getLanguage'
 import Link from 'next/link'
 
-export default function Hero() {
-  const lang = getLanguage()
+export default async function Hero() {
+  const lang = await getLanguage()
   const { homeTitle, homeDescription, working, contactMe } = translations[lang]
   return (
-    <section className="w-full flex flex-col md:flex-row justify-around gap-4">
-      <div className="flex flex-col md:mt-16">
+    <section className="grid items-center gap-8 md:grid-cols-[1fr_22rem]">
+      <div className="flex flex-col">
         <h1
           className="font-semibold font-fira text-3xl text-white"
           dangerouslySetInnerHTML={{ __html: homeTitle }}
         />
         <p className="text-gray font-fira my-[1.5rem]">{homeDescription}</p>
-        <Link href="/contact">
-          <ButtonLive className="max-md:hidden">{contactMe}</ButtonLive>
-        </Link>
+        <Link href="/contact" className="action">{contactMe}</Link>
       </div>
-      <div className="flex flex-col items-center">
-        <div className="relative -z-10">
+      <div className="flex flex-col items-center w-full max-w-[22rem] mx-auto">
+        <div className="relative -z-10 w-full border-b border-primary">
           <Image
             src="/IOutlined.png"
             alt="I maiúsculo"
@@ -30,29 +27,20 @@ export default function Hero() {
             className="-z-10 absolute top-1 w-auto h-[70%]"
           />
           <Image
-            src="/me2.png"
-            alt="Foto de Ikaro Vieira"
-            width="457"
-            height="366"
-            className=" h-auto w-[28.5625rem]"
+            src="/ikaro.png"
+            alt="Ikaro Vieira"
+            width="1177"
+            height="1337"
+            priority
+            className="h-auto w-full"
           />
           <div className="grid grid-rows-5 grid-cols-5 w-[5.25rem] gap-4 absolute bottom-5 right-2">
             <DotGroup />
           </div>
         </div>
-        <div className="flex border border-solid border-gray p-2 gap-2 items-center md:min-w-max w-full">
-          <span className="bg-primary min-w-[1rem] min-h-[1rem]" />
-          <p className="text-gray">
-            {working}
-            <a
-              href="https://Ikarosv.github.io"
-              target="_blank"
-              rel="noreferrer"
-              className="font-bold text-white break-words break-keep"
-            >
-              Portfolio
-            </a>
-          </p>
+        <div className="availability mt-4 flex items-center justify-center gap-2 px-2 text-sm text-center">
+          <span className="size-2 shrink-0 rounded-full bg-[#98C379]" />
+          <p className="text-white">{working}</p>
         </div>
       </div>
     </section>

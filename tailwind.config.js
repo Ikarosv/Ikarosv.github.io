@@ -10,6 +10,8 @@ module.exports = {
       ssm: '355px',
       sm: '640px',
       md: '960px',
+      lg: '1024px',
+      xl: '1280px',
     },
     extend: {
       spacing: {
